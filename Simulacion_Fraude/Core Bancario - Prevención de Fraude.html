@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Bancario - Prevención de Fraude</title>
+    <style>
+        /* CSS para el diseño elegante y moderno */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            color: #1e293b;
+            font-size: 28px;
+        }
+        .header p {
+            color: #64748b;
+            margin: 10px 0 0 0;
+        }
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 600px) {
+            .content { grid-template-columns: 1fr; }
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #475569;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        .btn {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+        .result-box {
+            background-color: #f8fafc;
+            border: 2px dashed #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 200px;
+            box-sizing: border-box;
+        }
+        /* Estados dinámicos de las alertas */
+        .alert-success {
+            background-color: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            color: #166534;
+        }
+        .alert-danger {
+            background-color: #fef2f2;
+            border: 2px solid #fecaca;
+            color: #991b1b;
+        }
+        .result-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🛡️ Sistema de Monitoreo Antifraude</h1>
+        <p>Evaluación transaccional simulada mediante árboles de decisión en tiempo real</p>
+    </div>
+
+    <div class="content">
+        <div>
+            <h3 style="margin-top:0; color: #1e293b;">📝 Datos de la Operación</h3>
+            
+            <div class="form-group">
+                <label for="monto">Monto de la Operación ($):</label>
+                <input type="number" id="monto" value="150.00" min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="hora">Hora del día (0 a 23h):</label>
+                <input type="number" id="hora" value="12" min="0" max="23">
+            </div>
+
+            <div class="form-group">
+                <label for="rareza">Índice de Rareza del Comercio (1 al 10):</label>
+                <select id="rareza">
+                    <option value="1">1 - Comercio Habitual</option>
+                    <option value="2" selected>2 - Riesgo Bajo</option>
+                    <option value="5">5 - Riesgo Moderado</option>
+                    <option value="8">8 - Riesgo Alto</option>
+                    <option value="9">9 - Comercio Muy Inusual</option>
+                    <option value="10">10 - Alerta Crítica</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="evaluarTransaccion()">Evaluar Transacción</button>
+        </div>
+
+        <div>
+            <h3 style="margin-top:0; color: #1e293b;">🔍 Estado de Evaluación</h3>
+            <div id="resultado" class="result-box">
+                <p style="color: #64748b; margin: 0;">Configure los parámetros a la izquierda y presione el botón para procesar.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // LÓGICA EN JAVASCRIPT (Simula las reglas aprendidas por la IA)
+    function evaluarTransaccion() {
+        // Capturar los valores ingresados por el usuario en el HTML
+        const monto = parseFloat(document.getElementById('monto').value);
+        const hora = parseInt(document.getElementById('hora').value);
+        const rareza = parseInt(document.getElementById('rareza').value);
+        const contenedorResultado = document.getElementById('resultado');
+
+        // Validación básica de campos vacíos
+        if (isNaN(monto) || isNaN(hora)) {
+            contenedorResultado.className = "result-box";
+            contenedorResultado.innerHTML = `<p style="color: #ef4444;">Por favor, complete todos los campos.</p>`;
+            return;
+        }
+
+        // REGLAS LÓGICAS MATEMÁTICAS (El mismo patrón del Random Forest)
+        let esFraude = false;
+
+        if ((monto > 3500 && hora < 5) || rareza > 8) {
+            esFraude = true;
+        }
+
+        // Renderizado dinámico del resultado en el HTML
+        if (esFraude) {
+            contenedorResultado.className = "result-box alert-danger";
+            contenedorResultado.innerHTML = `
+                <div class="result-title">🚨 TRANSACCIÓN BLOQUEADA</div>
+                <p><strong>Resultado:</strong> Fraude Detectado.</p>
+                <p style="font-size: 14px; margin: 0;">La operación viola los patrones seguros del sistema financiero.</p>
+            `;
+        } else {
+            contenedorResultado.className = "result-box alert-success";
+            contenedorResultado.innerHTML = `
+                <div class="result-title">✅ TRANSACCIÓN APROBADA</div>
+                <p><strong>Resultado:</strong> Operación Segura.</p>
+                <p style="font-size: 14px; margin: 0;">Cumple con los parámetros habituales de consumo del usuario.</p>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
